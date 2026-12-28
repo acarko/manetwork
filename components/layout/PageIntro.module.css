@@ -1,0 +1,95 @@
+.intro {
+  padding-block: clamp(3rem, 6vw, 5.5rem) clamp(3rem, 6vw, 5rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--gutter);
+  --title-fs: clamp(4.25rem, 12vw, 12rem);
+}
+
+.title {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 62;
+  /* Uzun Türkçe başlıklar (ŞİRKETLERİ, BAĞLANTILAR) sütuna sığsın, açıklamanın üstüne binmesin. */
+  font-size: var(--title-fs);
+  line-height: 0.82;
+  overflow-wrap: break-word;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.title em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  text-transform: none;
+  font-variation-settings: normal;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  max-width: 34ch;
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  color: var(--fg-muted);
+  padding-bottom: 0.5rem;
+}
+
+.extra {
+  justify-self: end;
+  width: 100%;
+  max-width: 30rem;
+  padding-bottom: 0.5rem;
+}
+
+.wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.wide {
+  --title-fs: clamp(2.75rem, 12vw, 12rem);
+}
+
+/* Sağdaki içerik (örn. kart basma) başlık harflerinin üst çizgisinden taban çizgisine kadar hizalansın. */
+@media (min-width: 861px) {
+  .extra {
+    display: flex;
+    flex-direction: column;
+    align-self: end;
+    min-height: calc(var(--title-fs) * 0.7);
+    margin-bottom: calc(var(--title-fs) * 0.076);
+    padding-bottom: 0;
+  }
+
+  .extra > * {
+    flex: 1;
+  }
+}
+
+@media (max-width: 860px) {
+  .body {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+.compact {
+  --title-fs: clamp(2.5rem, 7vw, 6.5rem);
+}
